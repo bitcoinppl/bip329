@@ -11,6 +11,11 @@
 - Add `spscan` label records for silent payments scan key expressions
 - Add parse options for ignoring unsupported record types during imports
 
+### Fixed
+
+- Omit `label` on export instead of writing `"label":null` for input, output,
+  xpub and spscan records that have no label
+
 ## [0.6.0] - 2026-07-03
 
 ### Breaking Changes

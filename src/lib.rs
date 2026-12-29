@@ -226,6 +226,7 @@ pub struct PublicKeyRecord {
 pub struct InputRecord {
     #[serde(rename = "ref")]
     pub ref_: bitcoin::OutPoint,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 }
 
@@ -235,6 +236,7 @@ pub struct OutputRecord {
     #[serde(rename = "ref")]
     pub ref_: bitcoin::OutPoint,
 
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 
     #[serde(
@@ -250,6 +252,7 @@ pub struct OutputRecord {
 pub struct ExtendedPublicKeyRecord {
     #[serde(rename = "ref")]
     pub ref_: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 }
 
@@ -258,6 +261,7 @@ pub struct ExtendedPublicKeyRecord {
 pub struct SilentPaymentsScanRecord {
     #[serde(rename = "ref")]
     pub ref_: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 }
 

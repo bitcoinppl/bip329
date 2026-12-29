@@ -582,6 +582,28 @@ mod tests {
     }
 
     #[test]
+    fn export_omits_absent_label_for_every_record_type() {
+        let jsonl = r#"{"type": "tx", "ref": "f91d0a8a78462bc59398f2c5d7a84fcff491c26ba54c4833478b202796c8aafd"}
+{"type": "addr", "ref": "bc1q34aq5drpuwy3wgl9lhup9892qp6svr8ldzyy7c"}
+{"type": "pubkey", "ref": "0283409659355b6d1cc3c32decd5d561abaac86c37a353b52895a5e6c196d6f448"}
+{"type": "input", "ref": "f91d0a8a78462bc59398f2c5d7a84fcff491c26ba54c4833478b202796c8aafd:0"}
+{"type": "output", "ref": "f91d0a8a78462bc59398f2c5d7a84fcff491c26ba54c4833478b202796c8aafd:1", "spendable": false}
+{"type": "xpub", "ref": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8"}
+{"type": "spscan", "ref": "spscan1q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zsq9q6qjevn2kmdrnpuxt0v6h2kr2a2epkr0g6nk55ftf0xcxtddazgkrth3e"}"#;
+
+        let labels = Labels::try_from_str(jsonl).unwrap();
+        assert_eq!(labels.len(), 7);
+        assert!(labels.iter().all(|label| label.label().is_none()));
+
+        let exported = labels.export().unwrap();
+        for line in exported.lines() {
+            assert!(!line.contains("label"), "absent label was exported: {line}");
+        }
+
+        assert_eq!(Labels::try_from_str(&exported).unwrap(), labels);
+    }
+
+    #[test]
     fn spscan_label_helpers_return_record_data() {
         let scan_key = "spscan1q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zs2pg9q5zsq9q6qjevn2kmdrnpuxt0v6h2kr2a2epkr0g6nk55ftf0xcxtddazgkrth3e";
         let jsonl = format!(
